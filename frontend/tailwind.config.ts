@@ -4,7 +4,12 @@ const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      colors: { brand: { 50: "#eff4ff", 400: "#60a5fa", 600: "#1d4ed8", 900: "#0b1f4d" }, silver: "#9fb4d6" },
+      colors: {
+        // sampled from the Mikasa Labs logo
+        brand: { 50: "#eaf1ff", 400: "#4d94ff", 500: "#0364fb", 600: "#0050e8", 700: "#0034c9", 900: "#001386" },
+        ink: { 950: "#010929", 900: "#06123a", 800: "#0d1c4d", 700: "#1a2a60" },
+        silver: "#c0c8d7",
+      },
     },
   },
   plugins: [],

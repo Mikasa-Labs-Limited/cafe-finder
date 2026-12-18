@@ -28,8 +28,8 @@ export default function CafeMap({ cafes, selected, onSelect }: Props) {
     g.clearLayers();
     cafes.forEach((c) =>
       L.circleMarker([c.lat, c.lng], {
-        radius: c.placeId === selected ? 11 : 7, color: "#1d4ed8", weight: 2,
-        fillColor: c.openNow ? "#22c55e" : "#94a3b8", fillOpacity: 0.9,
+        radius: c.placeId === selected ? 11 : 7, color: "#0050e8", weight: 2,
+        fillColor: c.openNow ? "#22c55e" : "#c0c8d7", fillOpacity: 0.9,
       }).bindTooltip(c.name).on("click", () => onSelect(c.placeId)).addTo(g)
     );
   }, [cafes, selected, onSelect]);

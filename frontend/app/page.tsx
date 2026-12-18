@@ -6,10 +6,10 @@ import { Cafe, Filters, Meta, fetchCafes, fetchMeta } from "@/lib/api";
 
 const CafeMap = dynamic(() => import("@/components/CafeMap"), {
   ssr: false,
-  loading: () => <div className="h-full animate-pulse bg-slate-200 dark:bg-slate-800" />,
+  loading: () => <div className="h-full animate-pulse bg-slate-200 dark:bg-ink-800" />,
 });
 
-const field = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900";
+const field = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-ink-700 dark:bg-ink-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30";
 
 export default function Home() {
   const [f, setF] = useState<Filters>({ q: "", area: "", tag: "", open: false, sort: "rating", pos: null });
@@ -40,18 +40,18 @@ export default function Home() {
 
   return (
     <>
-      <header className="bg-gradient-to-br from-brand-900 via-brand-600 to-silver px-5 py-7 text-white">
-        <div className="mx-auto max-w-6xl">
-          <div className="flex items-center gap-2 text-xs tracking-wider opacity-90">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-slate-100 to-silver font-extrabold text-brand-900">M</span>
-            MIKASA LABS · Technology Without Limits
+      <header className="relative overflow-hidden bg-ink-950 bg-[radial-gradient(ellipse_at_top_right,rgba(3,100,251,0.45),transparent_60%)] px-5 py-6 text-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-5">
+          <img src="/logo-dark.png" alt="Mikasa Labs — Technology Without Limits" className="h-24 w-auto rounded-xl ring-1 ring-white/15 sm:h-28" />
+          <div>
+            <h1 className="bg-gradient-to-r from-white to-silver bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-4xl">Nairobi Cafe Finder</h1>
+            <p className="mt-1 text-sm tracking-wide text-slate-300">Find your next favourite cafe in Westlands, Kilimani, Karen and beyond.</p>
           </div>
-          <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Nairobi Cafe Finder</h1>
-          <p className="opacity-90">Find your next favourite cafe in Westlands, Kilimani, Karen and beyond.</p>
         </div>
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-500 to-transparent" />
       </header>
 
-      <div className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 px-5 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+      <div className="sticky top-0 z-10 border-b border-slate-200 bg-white/95 px-5 py-3 backdrop-blur dark:border-ink-800 dark:bg-ink-950/95">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2">
           <input className={`${field} w-full sm:w-72`} type="search" placeholder="Search name, area or vibe…" value={f.q} onChange={(e) => set({ q: e.target.value })} />
           <select className={field} value={f.area} onChange={(e) => set({ area: e.target.value })}>
@@ -67,7 +67,7 @@ export default function Home() {
             <option value="reviews">Most reviewed</option>
             <option value="near">Nearest to me</option>
           </select>
-          <button onClick={() => set({ open: !f.open })} className={`rounded-full border px-4 py-2 text-sm ${f.open ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 dark:border-slate-700"}`}>
+          <button onClick={() => set({ open: !f.open })} className={`rounded-full border px-4 py-2 text-sm ${f.open ? "border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500" : "border-slate-300 dark:border-ink-700"}`}>
             Open now
           </button>
         </div>
@@ -80,10 +80,18 @@ export default function Home() {
             {cafes.map((c) => <CafeCard key={c.placeId} c={c} active={c.placeId === selected} onClick={() => setSelected(c.placeId)} />)}
           </div>
         </section>
-        <aside className="h-80 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 lg:sticky lg:top-20 lg:h-[calc(100vh-7rem)]">
+        <aside className="h-80 overflow-hidden rounded-2xl border border-slate-200 dark:border-ink-800 lg:sticky lg:top-20 lg:h-[calc(100vh-7rem)]">
           <CafeMap cafes={cafes} selected={selected} onSelect={select} />
         </aside>
       </main>
+
+      <footer className="border-t border-slate-200 px-5 py-8 dark:border-ink-800">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 text-center text-xs text-slate-500">
+          <img src="/logo-light.png" alt="Mikasa Labs" className="h-16 w-auto mix-blend-multiply dark:hidden" />
+          <img src="/logo-dark.png" alt="Mikasa Labs" className="hidden h-16 w-auto rounded-lg dark:block" />
+          <p>© 2026 Mikasa Labs Limited · Technology Without Limits</p>
+        </div>
+      </footer>
     </>
   );
 }
