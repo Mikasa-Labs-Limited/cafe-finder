@@ -1,0 +1,12 @@
+{
+  "name": "cafe-finder",
+  "private": true,
+  "scripts": {
+    "db": "docker compose up -d db",
+    "dev": "npm run db && concurrently -k -n api,web -c blue,cyan \"go -C backend run .\" \"npm --prefix frontend run dev\"",
+    "db:stop": "docker compose stop db"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.0"
+  }
+}

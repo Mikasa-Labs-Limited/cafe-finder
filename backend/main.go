@@ -33,7 +33,7 @@ func cors(origin string, next http.Handler) http.Handler {
 func main() {
 	cfg := Config{
 		Port:           env("PORT", "8080"),
-		DatabaseURL:    env("DATABASE_URL", "postgres://cafe:cafe@localhost:5432/cafefinder?sslmode=disable"),
+		DatabaseURL:    env("DATABASE_URL", "postgres://cafe:cafe@localhost:55432/cafefinder?sslmode=disable"),
 		FrontendOrigin: env("FRONTEND_ORIGIN", "http://localhost:3000"),
 		MapsKey:        os.Getenv("GOOGLE_MAPS_API_KEY"),
 		AdminToken:     env("ADMIN_TOKEN", "dev-admin"),
@@ -41,11 +41,11 @@ func main() {
 
 	var db *gorm.DB
 	var err error
-	for i := 1; i <= 10; i++ { // wait for Postgres to come up
+	for i := 1; i <= 30; i++ { // wait for Postgres to come up
 		if db, err = gorm.Open(postgres.Open(cfg.DatabaseURL), &gorm.Config{}); err == nil {
 			break
 		}
-		log.Printf("database not ready (%d/10): %v", i, err)
+		log.Printf("database not ready (%d/30): %v", i, err)
 		time.Sleep(2 * time.Second)
 	}
 	if err != nil {
